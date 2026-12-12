@@ -398,6 +398,36 @@ const StyledComponent2 = styled.div\`
 ================================================================================
 `;
 
+exports[`issue-8481.js format 1`] = `
+====================================options=====================================
+parsers: ["babel", "typescript", "flow"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+const panel = styled.div\`
+  transform: \${() => "translateX"}(calc(100% - var(--sidebar-width) - var(--sidebar-gap)));
+
+  &:hover {
+    transform: scale(1.05) \${() => "translateX"}(calc(100% - var(--sidebar-width) - var(--sidebar-gap)));
+  }
+\`;
+
+=====================================output=====================================
+const panel = styled.div\`
+  transform: \${() => "translateX"}(
+    calc(100% - var(--sidebar-width) - var(--sidebar-gap))
+  );
+
+  &:hover {
+    transform: scale(1.05)
+      \${() => "translateX"}(
+        calc(100% - var(--sidebar-width) - var(--sidebar-gap))
+      );
+  }
+\`;
+
+================================================================================
+`;
+
 exports[`issue-9072.js format 1`] = `
 ====================================options=====================================
 parsers: ["babel", "typescript", "flow"]
@@ -488,8 +518,9 @@ const paragraph3 = css\`
 =====================================output=====================================
 const paragraph1 = css\`
   font-size: 12px;
-  transform: \${vert ? "translateY" : "translateX"}
-    (\${translation + handleOffset}px);
+  transform: \${vert ? "translateY" : "translateX"}(
+    \${translation + handleOffset}px
+  );
 \`;
 
 const paragraph2 = css\`

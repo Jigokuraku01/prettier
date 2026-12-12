@@ -8,7 +8,6 @@ import {
   indent,
   line,
   lineSuffix,
-  softline,
 } from "../../../document/index.js";
 import { locEnd, locStart } from "../../loc.js";
 import {
@@ -543,12 +542,16 @@ function printCommaSeparatedValueGroup(path, options, print) {
       continue;
     }
 
+    // Keep an interpolated function name adjacent to its opening parenthesis.
     if (
       isAtWordPlaceholderNode(iNode) &&
       isParenGroupNode(iNextNode) &&
       locEnd(iNode) === locStart(iNextNode.open)
     ) {
-      parts.push(softline, "");
+      // A standalone function already indents its arguments.
+      if (node.groups.length === 2) {
+        return printed;
+      }
       continue;
     }
 
